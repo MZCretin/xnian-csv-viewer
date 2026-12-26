@@ -1,0 +1,22 @@
+---
+import Tool from '../tools/csv-viewer/Tool.astro';
+import '../styles.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSV Viewer</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>CSV Viewer</h1>
+        <p>Open CSV and TSV files in a searchable table. Check column counts and export all matching rows to CSV.</p>
+        <a href="https://xnian.app/text/csv-viewer/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=csv_viewer">Try the live online demo</a>
+      </header>
+      <Tool locale="en" />
+    </main>
+  </body>
+</html>

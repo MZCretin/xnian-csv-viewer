@@ -1,0 +1,14 @@
+{
+  "reset": "Reset",
+  "error": "Check the input and try again.",
+  "file": "Open file · UTF-8, 2 MiB",
+  "source": "Input",
+  "delimiter": "Separator",
+  "auto": "Automatic",
+  "filter": "Search rows",
+  "rows": "Rows",
+  "cols": "Columns",
+  "hint": "The first row supplies headers. Search across columns and browse 100 matches per page. Export includes all matches.",
+  "prev": "Previous page",
+  "next": "Next page"
+}

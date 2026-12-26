@@ -1,0 +1,84 @@
+---
+import type { Locale } from '../../i18n/locales';
+import { uiText } from '../../i18n/catalog';
+import Workbench from '../../components/Workbench.astro';
+import en from '../../i18n/ui/en/csv-viewer.json';
+interface Props {
+  locale: Locale;
+}
+const text = uiText(en, 'csv-viewer', Astro.props.locale);
+---
+
+<Workbench
+  labels={{
+    reset: text.reset,
+    error: text.error,
+    file: text.file,
+    next: text.next,
+    prev: text.prev,
+    source: text.source,
+    delimiter: text.delimiter,
+    auto: text.auto,
+    filter: text.filter,
+    rows: text.rows,
+    cols: text.cols,
+    hint: text.hint,
+  }}
+/>
+<script>
+  import { office } from '../../lib/workbench/office';
+  office('view');
+</script>
+
+<style is:global>
+  .workbench .csv-scroll {
+    min-width: 0;
+    max-height: 30rem;
+    overflow: auto;
+    border: 1px solid #30444d;
+    border-radius: 0.6rem;
+  }
+  .workbench .csv-scroll table {
+    border-spacing: 0;
+    width: 100%;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+  }
+  .workbench .csv-scroll :is(th, td) {
+    text-align: start;
+    min-width: 6rem;
+    max-width: 22rem;
+    padding: 0.65rem 0.85rem;
+    white-space: pre-wrap;
+  }
+  .workbench .csv-scroll th {
+    position: sticky;
+    top: 0;
+    background: #223841;
+    color: #c1f6e7;
+  }
+  .workbench .csv-scroll tr:nth-child(even) {
+    background: #16242b;
+  }
+  .workbench .csv-scroll tbody tr:hover {
+    background: #213b40;
+  }
+  .workbench .csv-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .workbench .csv-pager button {
+    padding: 0.5rem 0.8rem;
+  }
+  .workbench .controls input[type='search'] {
+    background: #0f1418;
+    color: inherit;
+    border: 1px solid var(--line);
+    padding: 0.7rem;
+    border-radius: 0.55rem;
+    color-scheme: dark;
+  }
+</style>
